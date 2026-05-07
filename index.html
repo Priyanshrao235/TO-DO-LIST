@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyansh To-Do Dashboard</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url("https://images.unsplash.com/photo-1498050108023-c5249f4df085");
+      background-size:cover;
+      background-position:center;
+      color:white;
+    }
+
+    .container{
+      width:90%;
+      margin:auto;
+      padding:30px 0;
+    }
+
+    /* Header */
+
+    header{
+      text-align:center;
+      margin-bottom:40px;
+    }
+
+    header h1{
+      font-size:45px;
+      color:#00ffd5;
+    }
+
+    header p{
+      margin-top:10px;
+      font-size:18px;
+      color:#ddd;
+    }
+
+    /* Input Area */
+
+    .task-input{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-bottom:40px;
+    }
+
+    .task-input input{
+      width:60%;
+      padding:15px;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+    }
+
+    .task-input button{
+      padding:15px 25px;
+      border:none;
+      border-radius:8px;
+      background:#00ffd5;
+      color:black;
+      font-size:16px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .task-input button:hover{
+      background:white;
+    }
+
+    /* Cards */
+
+    .todo-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .todo-card{
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(8px);
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.4);
+      transition:0.3s;
+    }
+
+    .todo-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .todo-card h2{
+      margin-bottom:18px;
+      color:#00ffd5;
+    }
+
+    .todo-card ul{
+      list-style:none;
+    }
+
+    .todo-card li{
+      margin:12px 0;
+      font-size:17px;
+    }
+
+    /* Custom Task */
+
+    .custom-task-section{
+      margin-top:50px;
+      background:rgba(255,255,255,0.12);
+      padding:30px;
+      border-radius:18px;
+      backdrop-filter:blur(8px);
+    }
+
+    .custom-task-section h2{
+      margin-bottom:20px;
+      color:#00ffd5;
+    }
+
+    #customTaskList li{
+      background:rgba(255,255,255,0.15);
+      padding:12px;
+      border-radius:8px;
+      margin:10px 0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .deleteBtn{
+      background:red;
+      border:none;
+      color:white;
+      padding:8px 12px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px){
+
+      header h1{
+        font-size:32px;
+      }
+
+      .task-input{
+        flex-direction:column;
+        align-items:center;
+      }
+
+      .task-input input{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>🚀 Priyansh Productivity Dashboard</h1>
+      <p>Track your goals, coding, achievements & content creation</p>
+    </header>
+
+    <!-- Add Task -->
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Add new task...">
+      <button id="addBtn">Add Task</button>
+    </div>
+
+    <!-- Categories -->
+    <div class="todo-grid">
+
+      <!-- DSA -->
+      <div class="todo-card">
+        <h2>💻 DSA Practice</h2>
+        <ul>
+          <li>✔ Solve 2 Array Problems</li>
+          <li>✔ Learn Binary Search</li>
+          <li>❌ Practice Linked List</li>
+        </ul>
+      </div>
+
+      <!-- Achievements -->
+      <div class="todo-card">
+        <h2>🏆 Achievements</h2>
+        <ul>
+          <li>✔ Completed Portfolio Website</li>
+          <li>✔ Started Gym Journey</li>
+          <li>❌ Win Coding Competition</li>
+        </ul>
+      </div>
+
+      <!-- YouTube -->
+      <div class="todo-card">
+        <h2>🎥 YouTube Goals</h2>
+        <ul>
+          <li>✔ Upload 1 Reel</li>
+          <li>❌ Reach 1K Followers</li>
+          <li>✔ Edit Motivational Video</li>
+        </ul>
+      </div>
+
+      <!-- LinkedIn -->
+      <div class="todo-card">
+        <h2>💼 LinkedIn Achievement</h2>
+        <ul>
+          <li>✔ Update LinkedIn Profile</li>
+          <li>❌ Post Coding Journey</li>
+          <li>✔ Connect with Developers</li>
+        </ul>
+      </div>
+
+      <!-- Courses -->
+      <div class="todo-card">
+        <h2>📚 Courses</h2>
+        <ul>
+          <li>✔ HTML & CSS Basics</li>
+          <li>❌ Learn Flask</li>
+          <li>❌ JavaScript Projects</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Custom Tasks -->
+    <div class="custom-task-section">
+      <h2>📝 Custom Tasks</h2>
+      <ul id="customTaskList"></ul>
+    </div>
+
+  </div>
+
+  <script>
+
+    const addBtn = document.getElementById("addBtn");
+    const taskInput = document.getElementById("taskInput");
+    const customTaskList = document.getElementById("customTaskList");
+
+    // Add Task
+    addBtn.addEventListener("click", () => {
+
+      const taskText = taskInput.value.trim();
+
+      if(taskText === ""){
+        alert("Please enter a task!");
+        return;
+      }
+
+      // Create List Item
+      const li = document.createElement("li");
+
+      li.innerHTML = `
+        ${taskText}
+        <button class="deleteBtn">Delete</button>
+      `;
+
+      customTaskList.appendChild(li);
+
+      // Delete Task
+      li.querySelector(".deleteBtn").addEventListener("click", () => {
+        li.remove();
+      });
+
+      // Clear Input
+      taskInput.value = "";
+
+    });
+
+  </script>
+
+</body>
+</html>
